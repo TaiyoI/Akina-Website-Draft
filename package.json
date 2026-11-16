@@ -1,0 +1,8 @@
+{
+  "name": "akina-health-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local Akina Health brand and product concept website",
+  "scripts": { "dev": "node server.mjs", "start": "node server.mjs", "check": "node --check app.js && node --check server.mjs" },
+  "engines": { "node": ">=18" }
+}
