@@ -57,14 +57,15 @@
   --line:#cbd9e3;
   --sans:'Inter Tight',Arial,sans-serif;
   --mono:'IBM Plex Mono',monospace;
-  --story:0
+  --story:0;
+  --header-height:100px
 }
 * {
   box-sizing:border-box
 }
 html {
   scroll-behavior:smooth;
-  scroll-padding-top:100px
+  scroll-padding-top:var(--header-height)
 }
 body {
   margin:0;
@@ -157,12 +158,13 @@ h2 span {
   pointer-events:none
 }
 .header {
-  height:100px;
+  height:var(--header-height);
   padding:0 4%;
   display:flex;
   align-items:center;
   justify-content:space-between;
-  position:relative;
+  position:sticky;
+  top:0;
   z-index:20;
   border-bottom:1px solid rgba(185,202,214,.6);
   background:var(--frost)
@@ -568,8 +570,8 @@ h2 span {
 }
 .story-sticky {
   position:sticky;
-  top:0;
-  height:100svh;
+  top:var(--header-height);
+  height:calc(100svh - var(--header-height));
   min-height:660px;
   overflow:hidden;
   display:grid;
@@ -1432,8 +1434,8 @@ form .button {
   }
 }
 @media(max-width:1100px) {
-  .header {
-    height:85px
+  :root {
+    --header-height:85px
   }
   .hero {
     height:760px;
@@ -1528,11 +1530,10 @@ form .button {
   }
 }
 @media(max-width:760px) {
-  html {
-    scroll-padding-top:80px
+  :root {
+    --header-height:78px
   }
   .header {
-    height:78px;
     padding:0 6%;
     gap:20px
   }
@@ -1549,7 +1550,7 @@ form .button {
   .header nav {
     display:none;
     position:absolute;
-    top:78px;
+    top:100%;
     left:0;
     right:0;
     flex-direction:column;
@@ -1590,111 +1591,89 @@ form .button {
     transform:translateY(-3px) rotate(-45deg)
   }
   .hero {
-    padding:0 6%;
-    grid-template-columns:1fr;
+    padding:0 6% 28px;
+    grid-template-columns:minmax(0,1fr);
     height:auto;
-    min-height:1040px;
-    max-height:none;
-    grid-template-rows:auto 490px
+    min-height:0;
+    max-height:none
   }
   .hero-content {
-    padding-top:55px
+    display:contents
   }
-  .hero-content>.eyebrow {
+  .hero-heading,.hero-details {
+    position:relative;
+    z-index:3
+  }
+  .hero-heading {
+    grid-row:1;
+    padding-top:24px
+  }
+  .hero-details {
+    grid-row:3
+  }
+  .hero-heading>.eyebrow {
     font-size:8px
   }
   .hero h1 {
-    font-size:clamp(45px,10.1vw,76px);
-    margin-top:22px;
+    font-size:clamp(36px,10vw,68px);
+    margin-top:12px;
     white-space:normal
   }
   .hero-description {
     font-size:16px;
-    margin-top:22px
+    margin-top:14px
   }
   .hero .button {
-    margin-top:24px;
-    padding:16px 20px;
+    margin-top:18px;
+    padding:13px 18px;
     font-size:13px;
-    gap:30px
+    gap:24px
   }
-  .hero-footnote {
-    position:absolute;
-    right:0;
-    bottom:4px;
-    margin:0;
-    gap:8px
-  }
-  .hero-footnote p {
-    font-size:9px
-  }
-  .hero-footnote .mini-cross {
-    font-size:25px
+  .hero-footnote,.hero-bottom,.hero-art .art-label {
+    display:none
   }
   .hero-art {
-    min-height:490px;
+    grid-row:2;
+    height:clamp(200px,43svh,410px);
     margin:0 -6.8%
   }
   .product-stage {
-    left:51%;
-    top:46%;
-    transform:translate(-50%,-50%) scale(.82);
-    width:300px;
-    height:440px
+    left:50%;
+    top:48%;
+    transform:translate(-50%,-50%);
+    width:min(72%,300px);
+    height:calc(100% - 48px)
+  }
+  .hero-art .bottle-float,.hero-art .bottle-render {
+    width:100%;
+    height:100%
   }
   .hero-art:before {
     height:100%;
-    top:-10%;
+    top:0;
     width:100%;
     left:0
   }
   .orbit-one {
-    width:420px;
-    height:420px;
+    width:min(105vw,420px);
+    height:min(105vw,420px);
     top:44%
   }
   .orbit-two {
-    width:470px;
-    height:470px;
+    width:min(115vw,470px);
+    height:min(115vw,470px);
     top:44%
   }
-  .art-label-top {
-    top:7%;
-    right:7%;
-    font-size:8px
-  }
-  .art-label-top>span:last-child {
-    font-size:7px
-  }
-  .art-label-bottom {
-    left:7%;
-    bottom:12%;
-    font-size:8px
-  }
-  .art-label-bottom>span:last-child {
-    font-size:8px
-  }
   .capsule-hero {
-    width:100px;
-    height:40px;
+    width:clamp(56px,20vw,100px);
+    height:clamp(24px,8vw,40px);
     right:9%;
     bottom:25%
   }
   .concept-label {
     right:7%;
     bottom:4%;
-    font-size:6px
-  }
-  .hero-bottom {
-    bottom:18px;
-    left:6%;
-    right:6%
-  }
-  .hero-bottom>a {
-    font-size:9px
-  }
-  .hero-bottom>.mono {
-    font-size:7px
+    font-size:8px
   }
   .ticker {
     padding:17px 0
@@ -1739,8 +1718,7 @@ form .button {
     min-height:650px;
     grid-template-columns:1fr;
     grid-template-rows:46% 54%;
-    padding:78px 6% 95px;
-    height:100svh
+    padding:78px 6% 95px
   }
   .story-heading {
     top:24px;
@@ -2005,22 +1983,13 @@ form .button {
   }
 }
 @media(max-width:380px) {
-  .hero {
-    min-height:1010px
-  }
-  .hero h1 {
-    font-size:43px
-  }
-  .hero-footnote {
-    display:none
-  }
   .header {
     gap:14px
   }
   .wordmark i {
     display:none
   }
-  .hero-content>.eyebrow {
+  .hero-heading>.eyebrow {
     font-size:7px
   }
   .hero-description {
@@ -2056,6 +2025,7 @@ form .button {
   }
   .story-sticky {
     position:relative;
+    top:auto;
     min-height:0;
     height:auto;
     display:block;
