@@ -96,6 +96,21 @@ document.querySelectorAll('dialog').forEach(dialog => {
   dialog.addEventListener('close', () => dialogTrigger?.focus());
 });
 const storageKey = 'akina-preview-interest';
+const updatesDialog = document.querySelector('#updates-dialog');
+const launchPromptKey = 'akina-launch-prompt-shown';
+let showLaunchPrompt = true;
+try {
+  showLaunchPrompt = !sessionStorage.getItem(launchPromptKey);
+} catch { /* The prompt can still open when session storage is unavailable. */ }
+try {
+  showLaunchPrompt = showLaunchPrompt && !localStorage.getItem(storageKey);
+} catch { /* The form handles unavailable local storage on submit. */ }
+if (showLaunchPrompt) {
+  updatesDialog.showModal();
+  try {
+    sessionStorage.setItem(launchPromptKey, '1');
+  } catch { /* A reload may show the prompt again. */ }
+}
 const form = document.querySelector('#interest-form');
 form.addEventListener('submit', event => {
   event.preventDefault();

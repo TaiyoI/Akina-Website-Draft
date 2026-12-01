@@ -235,6 +235,7 @@ h2 span {
   overflow:hidden;
   display:grid;
   grid-template-columns:1.05fr 1fr;
+  grid-template-rows:auto 1fr;
   padding:0 4%
 }
 .hero-grid {
@@ -245,8 +246,11 @@ h2 span {
   mask-image:linear-gradient(to bottom,black,transparent 92%);
   pointer-events:none
 }
-.hero-content {
-  padding-top:clamp(75px,8.6vw,140px);
+.hero-heading {
+  padding-top:clamp(75px,8.6vw,140px)
+}
+.hero-heading,.hero-details {
+  grid-column:1;
   position:relative;
   z-index:3
 }
@@ -314,23 +318,40 @@ h2 span {
 .hero .button {
   margin-top:31px
 }
-.hero-footnote {
+.hero-availability {
   display:flex;
   align-items:center;
-  gap:16px;
-  margin-top:53px
-}
-.hero-footnote p {
-  font-size:12px;
-  line-height:1.5;
+  gap:10px;
+  margin-top:14px;
+  font-size:13px;
   color:var(--muted)
 }
-.mini-cross {
-  font:36px var(--mono);
-  font-weight:400;
+.hero-proof {
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px 22px;
+  width:fit-content;
+  border-top:1px solid #b9cad6;
+  margin-top:26px;
+  padding-top:16px;
+  font-size:14px;
+  font-weight:600;
   color:var(--glacier)
 }
+.hero-proof a {
+  text-decoration:underline;
+  text-underline-offset:4px
+}
+.hero-description {
+  max-width:36ch
+}
+.hero .button {
+  min-width:215px;
+  font-weight:700
+}
 .hero-art {
+  grid-column:2;
+  grid-row:1 / span 2;
   position:relative;
   min-width:0;
   perspective:1200px;
@@ -473,36 +494,6 @@ h2 span {
   bottom:29%;
   z-index:5;
   animation:capsuleFloat 6s ease-in-out infinite
-}
-.hero-bottom {
-  position:absolute;
-  bottom:28px;
-  left:4%;
-  right:4%;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  font-size:11px;
-  color:var(--muted);
-  z-index:5
-}
-.hero-bottom>a {
-  display:flex;
-  align-items:center;
-  gap:12px
-}
-.scroll-icon {
-  display:inline-flex;
-  border:1px solid var(--slate);
-  width:26px;
-  height:36px;
-  border-radius:20px;
-  align-items:center;
-  justify-content:center;
-  color:var(--glacier)
-}
-.hero-bottom>.mono {
-  font-size:9px
 }
 .ticker {
   overflow:hidden;
@@ -1354,9 +1345,6 @@ form .button {
 .hero .button.entrance {
   animation-delay:.3s
 }
-.hero-footnote.entrance {
-  animation-delay:.4s
-}
 @keyframes bottleFloat {
   0%,100% {
     transform:translateY(0) rotate(-10deg)
@@ -1414,7 +1402,7 @@ form .button {
   }
 }
 @media(min-width:1600px) {
-  .hero-content {
+  .hero-heading {
     padding-top:140px
   }
   .hero-art .product-stage {
@@ -1444,7 +1432,7 @@ form .button {
   .hero h1 {
     font-size:6.9vw
   }
-  .hero-content {
+  .hero-heading {
     padding-top:110px
   }
   .product-stage {
@@ -1593,23 +1581,13 @@ form .button {
   .hero {
     padding:0 6% 28px;
     grid-template-columns:minmax(0,1fr);
+    grid-template-rows:none;
     height:auto;
     min-height:0;
     max-height:none
   }
-  .hero-content {
-    display:contents
-  }
-  .hero-heading,.hero-details {
-    position:relative;
-    z-index:3
-  }
   .hero-heading {
-    grid-row:1;
     padding-top:24px
-  }
-  .hero-details {
-    grid-row:3
   }
   .hero-heading>.eyebrow {
     font-size:8px
@@ -1627,13 +1605,29 @@ form .button {
     margin-top:18px;
     padding:13px 18px;
     font-size:13px;
-    gap:24px
+    gap:24px;
+    width:100%;
+    max-width:360px;
+    min-height:48px
   }
-  .hero-footnote,.hero-bottom,.hero-art .art-label {
+  .hero-proof {
+    column-gap:18px;
+    row-gap:0;
+    margin-top:16px;
+    padding-top:4px
+  }
+  .hero-proof a {
+    display:inline-flex;
+    align-items:center;
+    gap:4px;
+    min-height:44px
+  }
+  .hero-art .art-label {
     display:none
   }
   .hero-art {
-    grid-row:2;
+    grid-column:1;
+    grid-row:auto;
     height:clamp(200px,43svh,410px);
     margin:0 -6.8%
   }
@@ -1980,6 +1974,46 @@ form .button {
   }
   dialog h2 {
     font-size:48px
+  }
+  #updates-dialog {
+    width:min(440px,calc(100% - 24px));
+    max-height:calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+    padding:20px;
+    overflow-y:auto;
+    overscroll-behavior:contain
+  }
+  #updates-dialog .dialog-close {
+    top:8px;
+    right:8px;
+    width:44px;
+    height:44px
+  }
+  #updates-dialog .eyebrow {
+    min-height:24px;
+    padding-right:36px;
+    margin-bottom:8px
+  }
+  #updates-dialog h2 {
+    font-size:clamp(30px,8vw,42px)
+  }
+  #updates-dialog>p:not(.eyebrow),#interest-form {
+    margin-top:10px
+  }
+  #interest-form label {
+    margin:12px 0 6px
+  }
+  #interest-form input,#interest-form select {
+    min-height:48px;
+    padding:10px 12px;
+    font-size:16px
+  }
+  #interest-form .form-disclosure {
+    font-size:12px;
+    margin:12px 0
+  }
+  #interest-form .button {
+    min-height:48px;
+    padding:12px 16px
   }
 }
 @media(max-width:380px) {

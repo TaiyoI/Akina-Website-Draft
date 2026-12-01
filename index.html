@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
   <meta name="theme-color" content="#eef3f7">
   <meta name="description" content="Meet Akina Health. Explore the science of S-nitrosoglutathione and a new consumer wellness concept in development.">
   <title>Akina Health — A closer look at possibility.</title>
@@ -22,19 +22,9 @@
   <main id="main">
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-grid" aria-hidden="true"></div>
-      <div class="hero-content">
-        <div class="hero-heading">
-          <p class="eyebrow entrance"><span class="status-dot"></span> A new perspective on wellness</p>
-          <h1 id="hero-title" class="entrance">Small molecule.<br>
-New <span>possibilities.</span></h1>
-        </div>
-        <div class="hero-details">
-          <p class="hero-description entrance">A closer look at the science within.<br>
-Introducing Akina’s approach to GSNO.</p>
-          <a class="button primary entrance" href="#science">Discover the science <span aria-hidden="true">↘</span></a>
-        </div>
-        <div class="hero-footnote entrance"><span class="mini-cross" aria-hidden="true">+</span><p>Research-led thinking.<br>
-Every detail, considered.</p></div>
+      <div class="hero-heading">
+        <p class="eyebrow entrance">AKINA HEALTH / SNO</p>
+        <h1 id="hero-title" class="entrance">Meet <span>SNO.</span></h1>
       </div>
       <div class="hero-art" aria-label="Illustrative SNO product packaging concept">
         <div class="orbital orbit-one"></div><div class="orbital orbit-two"></div>
@@ -50,7 +40,15 @@ Every detail, considered.</p></div>
         <div class="art-label art-label-bottom">GSNO <span class="line"></span> <span>Science, made approachable.</span></div>
         <span class="concept-label">PACKAGING CONCEPT / IN DEVELOPMENT</span>
       </div>
-      <div class="hero-bottom"><a href="#science"><span class="scroll-icon" aria-hidden="true">↓</span> Scroll to look closer</a><span class="mono">01 — THE INTRODUCTION</span></div>
+      <div class="hero-details">
+        <p class="hero-description entrance">Akina’s first capsule concept, built around S-nitrosoglutathione (GSNO).</p>
+        <a class="button primary entrance" href="#sno" aria-describedby="hero-availability">Purchase SNO <span aria-hidden="true">↘</span></a>
+        <p class="hero-availability" id="hero-availability"><span class="status-dot" aria-hidden="true"></span> In development · Sales have yet to open</p>
+        <div class="hero-proof" aria-label="The people and research behind SNO">
+          <a href="#meet-chad">Meet Chad <span aria-hidden="true">↘</span></a>
+          <a href="https://pubmed.ncbi.nlm.nih.gov/8605974/" target="_blank" rel="noopener noreferrer">Published GSNO research <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
     </section>
     <div class="ticker" aria-hidden="true"><div><span>Curiosity at the core</span><b>✳</b><span>Clarity in every detail</span><b>✳</b><span>Science in perspective</span><b>✳</b><span>Curiosity at the core</span><b>✳</b><span>Clarity in every detail</span><b>✳</b><span>Science in perspective</span><b>✳</b></div></div>
     <section class="trust-section section-pad" id="meet-chad" aria-labelledby="trust-heading">
@@ -159,7 +157,7 @@ perspective.</span></h2><p class="reveal">Our first consumer concept brings Akin
 <span>beneath the surface.</span></h2><button class="button light reveal" data-open="updates-dialog">Follow the next chapter <span aria-hidden="true">↗</span></button><span class="closing-asterisk" aria-hidden="true">✳</span></section>
   </main>
   <footer class="footer"><div class="footer-top"><a class="wordmark" href="#">akina<span>health</span><i aria-hidden="true">✳</i></a><p>A closer look at possibility.</p><a class="back-top" href="#">Back to top ↑</a></div><div class="footer-bottom"><span>© <span id="year">2026</span> Akina Health</span><span>LOCAL BRAND & PRODUCT PREVIEW</span><button data-open="privacy-dialog">Privacy & local data</button></div><p class="footer-note">Educational content introduces the technology and does not establish product benefits. Product and packaging visuals are illustrative concepts.</p></footer>
-  <dialog id="updates-dialog" aria-labelledby="updates-title"><button class="dialog-close" aria-label="Close dialog">×</button><p class="eyebrow">THE NEXT CHAPTER</p><h2 id="updates-title">Stay in<br>
+  <dialog id="updates-dialog" aria-labelledby="updates-title"><button class="dialog-close" type="button" aria-label="Close launch updates" autofocus>×</button><p class="eyebrow">THE NEXT CHAPTER</p><h2 id="updates-title">Stay in<br>
 the know.</h2><p>Follow Akina’s consumer product exploration.</p><form id="interest-form"><label for="interest-email">Email address</label><input id="interest-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required maxlength="254"><label for="interest-topic">I’m interested in</label><select id="interest-topic" name="topic"><option value="capsules">The capsule concept</option><option value="science">The science behind GSNO</option><option value="topicals">Future topical concepts</option></select><p class="form-disclosure">Local preview: your entry stays in this browser. No email is sent and you are not subscribed to a mailing list.</p><button class="button primary" type="submit">Save my interest locally <span aria-hidden="true">↗</span></button><p id="form-status" role="status"></p></form></dialog>
   <dialog id="privacy-dialog" aria-labelledby="privacy-title"><button class="dialog-close" aria-label="Close dialog">×</button><p class="eyebrow">LOCAL PREVIEW</p><h2 id="privacy-title">Your data,<br>
 on your device.</h2><p>This prototype has no analytics, payment processing, or mailing service. The interest form stores your email and selected topic in this browser’s local storage only.</p><p>Use the button below to remove that saved entry. A public website will need its own privacy policy and connected form service.</p><button id="clear-data" class="button primary">Clear saved interest</button><p id="privacy-status" role="status"></p></dialog>
