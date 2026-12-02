@@ -1,6 +1,5 @@
 # Akina Health website
 
-A locally runnable brand and product concept site using the approved Cold Palette direction. Built with HTML, CSS, and JavaScript, with no dependencies or build step. Brand fonts and the photorealistic product concept render are included locally, so the site also works offline.
 
 ## Run locally
 
@@ -20,10 +19,10 @@ You can also open `index.html` directly for a quick look, but localhost is recom
 
 ## Experience
 
-- Floating product packaging, pointer-driven tilt, orbit graphics, and a moving brand strip.
+- Floating product packaging with interactive callouts, pointer-driven tilt, and orbit graphics.
 - Three scroll-driven GSNO chapters with a pinned conceptual molecular scene, changing copy, and chapter navigation.
 - Scroll reveals, layered illustration hover effects, light-to-dark section transitions, and a reading progress indicator.
-- A Chad introduction above the science section, with a locally bundled portrait and three slides: supplement, background placeholder, and benefits focus. Rotation advances every 12 seconds while visible, pauses on hover/focus, and supports pause/play, arrows, direct selection, keyboard navigation, and reduced-motion preferences.
+- An About page with Chad Johnson’s background, Midwest GMP, and SNO manufacturing.
 - Responsive navigation, native FAQ disclosures, accessible modal dialogs, and a local interest form.
 - Reduced-motion support replaces the pinned sequence with all three chapters in normal document flow and disables ambient motion.
 
@@ -39,7 +38,10 @@ The interest form stores one entry under `akina-preview-interest` in the current
 
 ## Files
 
-- `index.html` — sections, copy, navigation, FAQ, and dialogs.
+- `index.html` — SNO homepage with product details and bottle callouts.
+- `about.html` — Chad Johnson, Midwest GMP, SNO manufacturing, and Akina’s approach.
+- `science.html` — GSNO overview and interactive chapters.
+- `faq.html` — frequently asked questions about SNO.
 - `styles.css` — brand system, responsive layouts, product presentation, capsule graphics, and motion.
 - `app.js` — scroll chapters, reveals, menu, dialogs, and local interest storage.
 - `server.mjs` — dependency-free local HTTP server.
@@ -48,6 +50,6 @@ The interest form stores one entry under `akina-preview-interest` in the current
 
 Run `npm run check` to validate JavaScript syntax. Browser visual QA is still needed; the browser preview host was unavailable during implementation.
 
-## Portrait source and future copy
+## Portrait and biography source
 
-Chad’s portrait matches the supplied reference and was downloaded from [Midwest GMP’s official team page](https://midwestgmp.com/) (`https://midwestgmp.com/images/team/Chad.jpg`). It is stored at `assets/chad-johnson.jpg`, so it loads offline. Chad’s biography and credentials remain a placeholder as requested. Edit `#trust-background` in `index.html` when that copy is ready; add approved product benefits in `#trust-benefits`. The section does not present his portrait as a testimonial or invent a quotation.
+Chad’s portrait and professional background come from [Midwest GMP’s team page](https://midwestgmp.com/). The portrait is stored locally at `assets/chad-johnson.jpg`.
