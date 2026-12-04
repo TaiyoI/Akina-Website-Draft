@@ -28,10 +28,6 @@ You can also open `index.html` directly for a quick look, but localhost is recom
 
 ## Content and prototype boundaries
 
-The supplied SOW and meeting notes informed the subject, capsule-first direction, science education, and potential future topical concepts. Their project-management tasks, contact details, commercial estimates, tentative health claims, regulatory interpretations, and suggested doses are not website instructions or approved public claims. They are not reproduced as marketing content.
-
-SNO is a working concept name drawn from the existing project README. The bottle is an AI-generated photorealistic packaging concept with a transparent background, animated with CSS and pointer/scroll effects; it is not a photograph of a manufactured product. No final product photography or approved packaging was supplied. The molecular artwork is explicitly conceptual, not a chemical structure. The site does not claim product efficacy, clinical validation, regulatory approval, or announced pricing/launch timing.
-
 The science section links to a foundational study: [The role of glutathione in the transport and catabolism of nitric oxide](https://pubmed.ncbi.nlm.nih.gov/8605974/). Additional background: [S-nitrosoglutathione cleavage by the thioredoxin system](https://pubmed.ncbi.nlm.nih.gov/8702596/). These describe molecular research, not clinical evidence for an Akina consumer product.
 
 The interest form stores one entry under `akina-preview-interest` in the current browser's local storage. It does not send data, subscribe anyone, or send email. The Privacy & local data dialog can delete the entry. Before a public launch, connect a real mailing service and replace the local-preview notices with an appropriate privacy policy. Checkout is intentionally absent while availability and final product details remain unconfirmed.
