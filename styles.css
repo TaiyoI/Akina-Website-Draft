@@ -389,9 +389,6 @@ h2 span {
   grid-row:1 / span 2;
   position:relative;
   min-width:0;
-  perspective:1200px;
-  --tilt-x:0deg;
-  --tilt-y:0deg
 }
 .hero-art:before {
   content:'';
@@ -429,18 +426,24 @@ h2 span {
   z-index:4
 }
 .hero-art .bottle-float {
+  display:grid;
+  place-items:center;
   height:440px;
   container-type:size;
+  animation:bottleFloat 7s ease-in-out infinite;
 }
 .bottle-image {
   position:relative;
-  width:min(100%, calc(100cqh * 1062 / 1481));
-  aspect-ratio:1062 / 1481;
+  width:min(100%, calc(100cqh * 1097 / 1434));
+  aspect-ratio:1097 / 1434;
   margin:auto;
 }
 .hero-art .bottle-image .bottle-render {
   width:100%;
   height:100%;
+  transform:perspective(1200px) rotateX(var(--tilt-x, 0deg))
+    rotateY(calc(var(--tilt-y, 0deg) + var(--scroll-turn, 0deg)));
+  transition:transform .35s ease-out;
 }
 .bottle-hotspots button {
   position:absolute;
@@ -451,10 +454,11 @@ h2 span {
   padding:0 6px;
   border:0;
   background:transparent;
-  color:var(--muted);
+  color:var(--abyss);
   font-size:clamp(11px, 1.1vw, 13px);
+  font-weight:600;
   white-space:nowrap;
-  transform:translate(-50%, -50%) rotate(10deg);
+  transform:translate(-50%, -50%);
 }
 .bottle-hotspots button span {
   color:var(--glacier);
@@ -526,13 +530,9 @@ h2 span {
   height:490px;
   left:52%;
   top:47%;
-  transform:translate(-50%,-50%) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
-  transition:transform .35s ease-out;
+  transform:translate(-50%,-50%);
+  translate:0 var(--scroll-lift, 0px);
   z-index:2
-}
-.bottle-float {
-  animation:bottleFloat 7s ease-in-out infinite;
-  transform:rotate(-10deg)
 }
 .bottle-render {
   display: block;
@@ -540,7 +540,6 @@ h2 span {
   height: 440px;
   object-fit: contain;
   margin: auto;
-  filter: drop-shadow(12px 23px 16px #254b692e);
   user-select: none;
   -webkit-user-drag: none;
 }
@@ -582,6 +581,55 @@ h2 span {
   z-index:5;
   animation:capsuleFloat 6s ease-in-out infinite
 }
+.sno-signaling {
+  background:white;
+}
+.sno-signaling h2 {
+  max-width:16ch;
+  font-size:clamp(38px, 7vw, 106px);
+  text-wrap:wrap;
+}
+.sno-signaling p {
+  color:var(--muted);
+  line-height:1.6;
+}
+.sno-signaling-intro {
+  max-width:56ch;
+  margin-top:24px;
+  font-size:clamp(18px, 2.2vw, 26px);
+}
+.sno-signaling-grid {
+  display:grid;
+  grid-template-columns:repeat(2, minmax(0, 1fr));
+  gap:clamp(24px, 5vw, 72px);
+  max-width:1100px;
+  margin-top:36px;
+}
+.sno-signaling-grid > div {
+  padding-top:18px;
+  border-top:1px solid var(--line);
+}
+.sno-signaling h3 + p {
+  margin-top:8px;
+}
+.sno-signaling-safety {
+  max-width:1100px;
+  margin-top:28px;
+  padding:18px 22px;
+  border-left:2px solid var(--slate);
+  background:var(--frost);
+}
+.sno-signaling-links {
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px 24px;
+  margin-top:22px;
+}
+@media (max-width: 640px) {
+  .sno-signaling-grid {
+    grid-template-columns:1fr;
+  }
+}
 .testimony {
   padding-block:clamp(36px, 6vw, 76px);
   border-block:1px solid var(--line);
@@ -595,6 +643,79 @@ h2 span {
   margin:12px auto 0;
   max-width:45ch;
   color:var(--muted);
+}
+.testimony-reels {
+  display:grid;
+  grid-template-columns:repeat(3, minmax(0, 1fr));
+  gap:clamp(12px, 2vw, 24px);
+  max-width:760px;
+  margin:28px auto 0;
+  padding:0;
+  list-style:none;
+}
+.testimony-reels:focus-visible {
+  outline:2px solid var(--glacier);
+  outline-offset:5px;
+}
+.testimony-reel {
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  align-items:flex-start;
+  aspect-ratio:9 / 16;
+  padding:16px;
+  border:1px solid var(--line);
+  border-radius:14px;
+  background:linear-gradient(155deg, white, var(--blue-wash));
+  text-align:left;
+}
+.testimony-reel:nth-child(2) {
+  background:linear-gradient(155deg, white, var(--aqua-wash));
+}
+.testimony-reel:nth-child(3) {
+  background:linear-gradient(155deg, white, var(--melt));
+}
+.reel-platform {
+  padding:5px 8px;
+  border:1px solid var(--line);
+  border-radius:20px;
+  background:white;
+  color:var(--muted);
+  font-size:12px;
+}
+.reel-play {
+  position:absolute;
+  inset:50% auto auto 50%;
+  translate:-50% -50%;
+  display:grid;
+  place-items:center;
+  width:48px;
+  height:48px;
+  border:1px solid var(--line);
+  border-radius:50%;
+  background:white;
+}
+.reel-play::before {
+  content:"";
+  margin-left:3px;
+  border-block:7px solid transparent;
+  border-left:11px solid var(--glacier);
+}
+.reel-topic {
+  font-size:clamp(15px, 2vw, 19px);
+  font-weight:700;
+}
+@media (max-width: 600px) {
+  .testimony-reels {
+    grid-template-columns:repeat(3, clamp(150px, 56vw, 220px));
+    overflow-x:auto;
+    padding-bottom:10px;
+    scroll-snap-type:x proximity;
+  }
+  .testimony-reel {
+    scroll-snap-align:start;
+  }
 }
 .science-intro {
   background:linear-gradient(115deg, white 40%, var(--blue-wash));
@@ -1479,12 +1600,7 @@ form .button {
   animation-delay:.3s
 }
 @keyframes bottleFloat {
-  0%,100% {
-    transform:translateY(0) rotate(-10deg)
-  }
-  50% {
-    transform:translateY(-18px) rotate(-7deg)
-  }
+  50% { transform:translateY(-12px); }
 }
 @keyframes capsuleFloat {
   0%,100% {
@@ -1534,7 +1650,7 @@ form .button {
     padding-top:140px
   }
   .hero-art .product-stage {
-    transform:translate(-50%,-50%) scale(1.2) rotateX(var(--tilt-x)) rotateY(var(--tilt-y))
+    transform:translate(-50%,-50%) scale(1.2)
   }
   .hero-art .capsule-hero {
     right:10%
@@ -1565,7 +1681,7 @@ form .button {
   }
   .product-stage {
     left:57%;
-    transform:translate(-50%,-50%) scale(.9) rotateX(var(--tilt-x)) rotateY(var(--tilt-y))
+    transform:translate(-50%,-50%) scale(.9)
   }
   .art-label-top {
     right:0
@@ -2230,16 +2346,6 @@ form .button {
   }
 }
 
-/* Photorealistic packaging with independent float and perspective layers. */
-.hero-art {
-  --scroll-turn: 0deg;
-  --scroll-lift: 0px;
-}
-.product-stage {
-  translate: 0 var(--scroll-lift);
-  rotate: y var(--scroll-turn);
-  transform-style: preserve-3d;
-}
 .product-visual {
   perspective: 1100px;
   --tilt-x: 0deg;
@@ -2276,7 +2382,8 @@ form .button {
   .product-visual:hover .product-display { transform: rotate(4deg) scale(.97); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .product-stage { translate: none; rotate: none; }
+  .product-stage { translate:none; }
+  .hero-art .bottle-image .bottle-render { transform:none; }
   .product-display, .product-visual:hover .product-display { transform: rotate(5deg); }
 }
 
@@ -2697,4 +2804,13 @@ form .button {
 }
 @media (prefers-reduced-motion: reduce) {
   .trust-panel { animation: none; }
+}
+
+.hero .shop-cta,
+.product-copy .shop-cta {
+  min-height: 60px;
+  min-width: min(100%, 220px);
+  padding: 14px 24px;
+  font-size: 17px;
+  font-weight: 700;
 }

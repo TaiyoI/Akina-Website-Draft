@@ -44,8 +44,8 @@ function updateScroll() {
   }
   const heroProgress = motionQuery.matches ? 0 : clamp(scrollY / Math.max(1, innerHeight));
   if (hero && heroProgress !== lastHeroProgress) {
-    hero.style.setProperty('--scroll-turn', `${heroProgress * -10}deg`);
-    hero.style.setProperty('--scroll-lift', `${heroProgress * -30}px`);
+    hero.style.setProperty('--scroll-turn', `${heroProgress * -5}deg`);
+    hero.style.setProperty('--scroll-lift', `${heroProgress * -18}px`);
     lastHeroProgress = heroProgress;
   }
   framePending = false;
@@ -88,8 +88,9 @@ document.querySelectorAll('.hero-art, .product-visual').forEach(surface => {
       const bounds = surface.getBoundingClientRect();
       const x = clamp((pointer.clientX - bounds.left) / bounds.width) - .5;
       const y = clamp((pointer.clientY - bounds.top) / bounds.height) - .5;
-      surface.style.setProperty('--tilt-x', `${-y * 10}deg`);
-      surface.style.setProperty('--tilt-y', `${x * 16}deg`);
+      const isHero = surface === hero;
+      surface.style.setProperty('--tilt-x', `${-y * (isHero ? 6 : 10)}deg`);
+      surface.style.setProperty('--tilt-y', `${x * (isHero ? 8 : 16)}deg`);
     });
   });
   surface.addEventListener('pointerleave', () => {
